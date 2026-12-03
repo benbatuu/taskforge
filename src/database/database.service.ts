@@ -1,10 +1,6 @@
-
-import {
-  Injectable,
-  OnModuleDestroy,
-} from '@nestjs/common';
+import { Injectable, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Pool, QueryResult } from 'pg';
+import { Pool, QueryResult, PoolClient } from 'pg';
 
 @Injectable()
 export class DatabaseService implements OnModuleDestroy {
@@ -12,9 +8,7 @@ export class DatabaseService implements OnModuleDestroy {
 
   constructor(private readonly configService: ConfigService) {
     this.pool = new Pool({
-      connectionString: this.configService.getOrThrow<string>(
-        'DATABASE_URL',
-      ),
+      connectionString: this.configService.getOrThrow<string>('DATABASE_URL'),
       max: 10,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 5000,
@@ -39,5 +33,9 @@ export class DatabaseService implements OnModuleDestroy {
 
   async onModuleDestroy(): Promise<void> {
     await this.pool.end();
+  }
+
+  async getClient(): Promise<PoolClient> {
+    return this.pool.connect();
   }
 }

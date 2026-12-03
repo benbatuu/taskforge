@@ -4,6 +4,7 @@ import * as Joi from 'joi';
 
 import { DatabaseModule } from './database/database.module';
 import { HealthController } from './health/health.controller';
+import { JobsModule } from './jobs/jobs.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { HealthController } from './health/health.controller';
       }),
     }),
     DatabaseModule,
+    JobsModule,
   ],
   controllers: [HealthController],
 })

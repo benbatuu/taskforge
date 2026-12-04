@@ -66,4 +66,25 @@ export class JobsService {
 
     return result.rows[0];
   }
+
+  async findAll(): Promise<JobRecord[]> {
+    const result = await this.database.query<JobRecord>(
+      `
+        SELECT
+          id,
+          type,
+          payload,
+          status,
+          priority,
+          attempts,
+          max_attempts,
+          run_at,
+          created_at
+        FROM jobs
+        ORDER BY created_at DESC
+      `,
+    );
+
+    return result.rows;
+  }
 }

@@ -19,4 +19,8 @@ export class JobsController {
   async create(@Body() dto: CreateJobDto): Promise<JobRecord> {
     return this.jobsService.create(dto);
   }
+
+  async findAll(): Promise<JobRecord[]> {
+    return this.jobsService.findAll();
+  }
 }
